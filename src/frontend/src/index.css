@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── MoAzine hex palette ── */
+    --blue: #7da0c4;
+    --gray: #d8dbd6;
+    --yellow: #f5c842;
+    --pink: #cc8098;
+    --green: #8daa7a;
+    --lavender: #b8aed4;
+    --mint-hex: #a8e6c8;
+    --cream: #fdfbf7;
+    --dark: #1e1e1e;
+    --mid: #5c5c5c;
+    --light: #8a8a8a;
+
+    /* ── shadcn / Tailwind OKLCH tokens ── */
+    --radius: 1rem;
+
+    --background: 0.993 0.005 91;
+    --foreground: 0.15 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.62 0.1 354;
+    --primary-foreground: 0.985 0 0;
+
+    --secondary: 0.85 0.17 88;
+    --secondary-foreground: 0.15 0 0;
+
+    --muted: 0.87 0.01 150;
+    --muted-foreground: 0.42 0 0;
+
+    --accent: 0.74 0.07 286;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.9 0.01 150;
+    --input: 0.9 0.01 150;
+    --ring: 0.62 0.1 354;
+
+    --chart-1: 0.62 0.1 354;
+    --chart-2: 0.85 0.17 88;
+    --chart-3: 0.66 0.07 228;
+    --chart-4: 0.68 0.09 143;
+    --chart-5: 0.74 0.07 286;
+
+    --sidebar: 0.87 0.01 150;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.62 0.1 354;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.9 0.01 150;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.9 0.01 150;
+    --sidebar-ring: 0.62 0.1 354;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--cream);
+  }
+
+  body {
+    font-family: "Jost", "General Sans", sans-serif;
+    background: transparent;
+    color: var(--dark);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Fixed background canvas ── */
+#canvas-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse 80% 60% at 10% 20%,
+      rgba(245, 200, 66, 0.18) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 80% at 90% 10%,
+      rgba(100, 220, 180, 0.16) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 70% at 80% 80%,
+      rgba(125, 160, 196, 0.2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 90% 50% at 30% 90%,
+      rgba(204, 128, 152, 0.15) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 60% at 60% 50%,
+      rgba(184, 174, 212, 0.12) 0%,
+      transparent 60%
+    ), #fefcf6;
+}
+
+/* ── Grain texture overlay ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+}
+
+/* ── Page enter animation ── */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-in {
+  animation: pageIn 0.5s ease both;
+}
+
+/* ── Orbit ring spin ── */
+@keyframes orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-rev {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+/* ── Star twinkle ── */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+/* ── Nav dot blink ── */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.blink-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--yellow);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* ── Typography helpers ── */
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+}
+
+.font-accent {
+  font-family: "Caveat", cursive;
+}
+
+/* ── Glass card base ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Section eyebrow ── */
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-weight: 500;
+  font-family: "Jost", sans-serif;
+}
+
+/* ── Gradient rule ── */
+.gradient-rule {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(to right, var(--yellow), var(--pink));
+  border-radius: 2px;
+}
+
+/* ── Zine card hover ── */
+.zine-card-hover {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.zine-card-hover:hover {
+  transform: translateY(-10px) rotate(0.4deg);
+  box-shadow: 0 24px 56px rgba(100, 80, 140, 0.18);
+}

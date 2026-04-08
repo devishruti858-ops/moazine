@@ -1,0 +1,75 @@
+type Zine = 
+ record {
+   artistLinks: vec ArtistLink;
+   attachments: vec text;
+   coverImage: text;
+   createdAt: int;
+   description: text;
+   pageImages: vec text;
+   socialLinks: vec SocialLink;
+   title: text;
+ };
+type UserProfile = record {name: text;};
+type SocialLink = 
+ record {
+   name: text;
+   url: text;
+ };
+type IssueBoardPost = 
+ record {
+   createdAt: int;
+   fileUrls: vec text;
+   mediaUrls: vec text;
+   message: text;
+   socialHandle: text;
+ };
+type CommunityPost = 
+ record {
+   caption: text;
+   createdAt: int;
+   mediaUrl: text;
+   platform: text;
+   url: text;
+ };
+type ArtistLink = 
+ record {
+   name: text;
+   url: text;
+ };
+service : {
+  addAdmin: (user: principal) -> ();
+  addCommunityPost: (platform: text, url: text, caption: text, mediaUrl:
+   text) -> (text);
+  addIssueBoardPost: (socialHandle: text, message: text, mediaUrls: vec text,
+   fileUrls: vec text) -> (text);
+  addSocialLink: (name: text, url: text) -> (SocialLink);
+  createZine: (title: text, description: text, coverImage: text, pageImages:
+   vec text, attachments: vec text, artistLinks: vec ArtistLink, socialLinks:
+   vec SocialLink) -> (text);
+  deleteCommunityPost: (id: text) -> ();
+  deleteIssueBoardPost: (id: text) -> ();
+  deleteSocialLink: (name: text) -> ();
+  deleteZine: (id: text) -> ();
+  getAboutPage: () -> (text) query;
+  getAllSocialLinks: () -> (vec SocialLink) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getZine: (id: text) -> (opt Zine) query;
+  isCallerAdmin: () -> (bool) query;
+  listCommunityPosts: () -> (vec record {
+                                   text;
+                                   CommunityPost;
+                                 }) query;
+  listIssueBoardPosts: () -> (vec record {
+                                    text;
+                                    IssueBoardPost;
+                                  }) query;
+  listZines: () -> (vec record {
+                          text;
+                          Zine;
+                        }) query;
+  removeAdmin: (user: principal) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  updateAboutPage: ("text": text) -> (text);
+  updateZine: (id: text, zine: Zine) -> ();
+}
